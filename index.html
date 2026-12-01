@@ -3,112 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Тяни-Толкай Экспресс — Билеты в сказку</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <title>Тяни-Толкай Экспресс</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comfortaa:wght@400;700&family=Pacifico&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-1: #fff5e4;
-      --bg-2: #ffe3e3;
-      --bg-3: #e3f4ff;
-      --card: rgba(255, 255, 255, 0.86);
-      --text: #221d2b;
-      --muted: #5c536d;
-      --accent: #e63946;
-      --accent-2: #f4a261;
-      --green: #1f8a5b;
-      --shadow: 0 14px 36px rgba(34, 29, 43, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: 'Comfortaa', sans-serif;
-      color: var(--text);
-      background: linear-gradient(125deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-1));
+      color: #221d2b;
+      background: linear-gradient(125deg, #fff5e4, #ffe3e3, #e3f4ff, #fff5e4);
       background-size: 300% 300%;
-      animation: bgFlow 16s ease infinite;
-      overflow-x: hidden;
+      animation: bg 14s ease infinite;
     }
+    @keyframes bg { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
-    @keyframes bgFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
-      50% { transform: translateY(-9px) rotate(0.6deg); }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 10px 24px rgba(230, 57, 70, 0.25); }
-      50% { box-shadow: 0 14px 32px rgba(244, 162, 97, 0.42); }
-    }
-
-    .hover-zoom {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.22s ease,
-                  background-color 0.25s ease,
-                  box-shadow 0.28s ease;
-      transform-origin: center center;
-    }
-
-    .hover-zoom:hover {
-      transform: scale(1.07);
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 28px 20px 70px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 22px;
-      border-radius: 24px;
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-      margin-bottom: 34px;
-    }
-
-    .brand {
-      font-family: 'Pacifico', cursive;
-      font-size: 1.55rem;
-      color: var(--accent);
-      text-decoration: none;
+    .zoom {
+      transition: transform 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
       display: inline-block;
     }
+    .zoom:hover { transform: scale(1.1); }
 
-    .brand.hover-zoom:hover {
-      transform: scale(1.08) rotate(-1deg);
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+    header, .box {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(34,29,43,0.1);
+      margin-bottom: 24px;
     }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { font-family: 'Pacifico', cursive; font-size: 1.5rem; color: #e63946; text-decoration: none; }
     .nav-btn {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 14px;
-      border: none;
-      background: transparent;
+      font-family: 'Caveat', cursive; font-size: 1.45rem; font-weight: 700;
+      background: none; border: none; color: #221d2b; cursor: pointer; padding: 4px 10px;
+    }
+    .nav-btn:hover { color: #e63946; }
+
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Pacifico', cursive; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 8px; }
+    .hero p { font-family: 'Caveat', cursive; font-size: 1.65rem; color: #5c536d; }
+
+    .photo-wrap { text-align: center; margin-bottom: 28px; }
+    .photo-card {
+      max-width: 680px; margin: 0 auto; background: #fff; padding: 10px;
+      border-radius: 24px; box-shadow: 0 16px 36px rgba(0,0,0,0.14);
+      animation: float 5s ease-in-out infinite;
+    }
+    .photo-card img { width: 100%; border-radius: 16px; display: block; }
+    .badge {
+      display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 99px;
+      background: #fff; color: #1f8a5b; font-family: 'Caveat', cursive; font-size: 1.45rem; font-weight: 700;
+    }
+
+    h2 { font-family: 'Caveat', cursive; font-size: 2rem; text-align: center; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .city {
+      background: #fff; border: 2px solid transparent; border-radius: 20px; padding: 16px;
+      cursor: pointer; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, border-color 0.2s ease;
+    }
+    .city:hover { transform: scale(1.09); }
+    .city.active { border-color: #e63946; background: #fff7f7; }
+    .city b { font-family: 'Caveat', cursive; font-size: 1.8rem; display: block; }
+    .city span { font-size: 0.82rem; color: #5c536d; }
+
+    .buy-area { text-align: center; margin-top: 22px; }
+    .route-lbl { font-family: 'Caveat', cursive; font-size: 1.6rem; margin-bottom: 12px; }
+    .buy-btn {
+      font-family: 'Caveat', cursive; font-size: 1.95rem; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, #e63946, #f4a261); border: none;
+      border-radius: 20px; padding: 12px 32px; cursor: pointer;
+    }
+    .note { font-size: 0.85rem; color: #5c536d; margin-top: 8px; }
+
+    .loader {
+      display: none; margin-top: 20px; padding: 20px; border-radius: 20px;
+      background: #fff; border: 2px dashed rgba(230,57,70,0.35);
+    }
+    .loader.show { display: block; }
+    .timer { font-family: 'Pacifico', cursive; font-size: 2.4rem; color: #e63946; margin: 6px 0; }
+    .bar { height: 12px; background: #eee; border-radius: 99px; overflow: hidden; margin: 12px 0; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f4a261, #e63946, #1f8a5b); transition: width 0.4s; }
+    .done {
+      display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
+      background: #e9fbf2; border: 2px solid #1f8a5b; color: #1f8a5b;
+    }
+    .done.show { display: block; }
+    .done h3 { font-family: 'Pacifico', cursive; font-size: 1.9rem; font-weight: 400; }
+    .mini {
+      font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700;
+      padding: 5px 12px; margin: 4px; border-radius: 10px; border: 1px solid #ccc; background: #fafafa; cursor: pointer;
+    }
+
+    .chat-box { max-height: 200px; overflow-y: auto; background: #fff; border-radius: 16px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 9px 13px; border-radius: 14px; max-width: 82%; font-size: 0.9rem; }
+    .bot { background: #f2eef9; align-self: flex-start; }
+    .usr { background: #e63946; color: #fff; align-self: flex-end; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { flex: 1; padding: 10px 14px; border-radius: 14px; border: 2px solid #e2dced; font-family: inherit; }
+    .chat-form button {
+      font-family: 'Caveat', cursive; font-size: 1.45rem; font-weight: 700;
+      padding: 8px 20px; border-radius: 14px; border: none; background: #221d2b; color: #fff; cursor: pointer;
+    }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 99;
+    }
+    .modal.open { display: flex; }
+    .modal-body { background: #fff; max-width: 500px; width: 100%; border-radius: 22px; padding: 24px; }
+    .modal-body p { font-size: 0.92rem; color: #5c536d; margin: 10px 0; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="#" class="logo zoom">Тяни-Толкай Экспресс</a>
+      <div>
+        <button class="nav-btn zoom" onclick="document.getElementById('cities').scrollIntoView({behavior:'smooth'})">Города</button>
+        <button class="nav-btn zoom" onclick="document.getElementById('help').scrollIntoView({behavior:'smooth'})">Искусственная поддержка</button>
+        <button class="nav-btn zoom" onclick="document.getElementById('priv').classList.add('open')">Искусственная политика конфиденциальности</button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h1>Привет, пассажир! Отправляемся в путь!</h1>
+      <p>Наведи курсор на любой город и оформи искусственный билет без транзакций</p>
+    </div>
+
+    <div class="photo-wrap">
+      <div class="photo-card">
+        <img src="train.jpg" alt="Пассажирский вагон в поле" onerror="this.style.display='none'; document.getElementById('altArt').style.display='block';" />
+        <div id="altArt" style="display:none; padding: 28px; background: linear-gradient(135deg, #ffe9d6, #fff6e5); border-radius: 16px;">
+          <div style="font-size: 3.4rem; margin-bottom: 6px;">🚃💨🌾</div>
+          <div style="font-family:'Caveat',cursive; font-size:1.7rem; font-weight:700; color:#e63946;">
+            Красно-жёлтый экспресс уже на путях!
+          </div>
+          <div style="font-size:0.85rem; color:#5c536d; margin-top:4px;">
+            (Чтобы показать твоё фото, загрузи его в репозиторий под именем <b>train.jpg</b>)
+          </div>
+        </div>
+      </div>
+      <div class="badge">Безопасность соблюдена • Тянем состав в сказку</div>
+    </div>
+
+    <div class="box" id="cities">
+      <h2>Куда поедем?</h2>
+      <div class="grid">
+        <div class="city active" onclick="pickCity(this, 'Амамаляндия')"><b>Амамаляндия</b><span>Страна тёплых обнимашек</span></div>
+        <div class="city" onclick="pickCity(this, 'Ногаленд')"><b>Ногаленд</b><span>Столица бодрой ходьбы</span></div>
+        <div class="city" onclick="pickCity(this, 'Петушинск')"><b>Петушинск</b><span>Ранний подъём на рассвете</span></div>
+        <div class="city" onclick="pickCity(this, 'Хамелеониск')"><b>Хамелеониск</b><span>Город меняющихся цветов</span></div>
+      </div>
+
+      <div class="buy-area">
+        <div class="route-lbl" id="routeLbl">Маршрут: <b>Амамаляндия</b></div>
+        <button class="buy-btn zoom" onclick="startBuy()">Купить искусственный билет</button>
+        <div class="note">Без транзакций и оплаты • Оформление длится ровно 2 минуты</div>
+
+        <div class="loader" id="loader">
+          <div id="stText" style="font-family:'Caveat',cursive; font-size:1.55rem;">Ваш билет оформляется...</div>
+          <div class="timer" id="tmr">02:00</div>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <button class="mini zoom" onclick="finishBuy()">Проверить финал сразу</button>
+          <button class="mini zoom" onclick="resetBuy()">Сбросить</button>
+          <div class="done" id="done">
+            <h3>Вы оформили билет!</h3>
+            <p id="doneInfo"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" id="help">
+      <h2>Искусственная поддержка</h2>
+      <div class="chat-box" id="chat">
+        <div class="msg bot">Привет! Я искусственная поддержка. Подсказать насчёт рейсов в Амамаляндию, Ногаленд, Петушинск или Хамелеониск?</div>
+      </div>
+      <form class="chat-form" onsubmit="sendMsg(event)">
+        <input id="inp" placeholder="Напиши вопрос поддержке..." autocomplete="off" />
+        <button class="zoom" type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="priv" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-body">
+      <h2>Искусственная политика конфиденциальности</h2>
+      <p>1. Никаких настоящих транзакций, карт и паспортов — все билеты на 100% искусственные.</p>
+      <p>2. Твои данные в безопасности, а хорошее настроение гарантировано на всём пути следования.</p>
+      <button class="mini zoom" onclick="document.getElementById('priv').classList.remove('open')">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    let city = 'Амамаляндия', sec = 120, iv = null;
+    function pickCity(el, name) {
+      document.querySelectorAll('.city').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      city = name;
+      document.getElementById('routeLbl').innerHTML = 'Маршрут: <b>' + city + '</b>';
+    }
+    function fmt(s) {
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+    function startBuy() {
+      clearInterval(iv);
+      sec = 120;
+      document.getElementById('loader').classList.add('show');
+      document.getElementById('done').classList.remove('show');
+      document.getElementById('tmr').textContent = '02:00';
+      document.getElementById('fill').style.width = '0%';
+      document.getElementById('stText').textContent = 'Ваш билет оформляется... Направление: ' + city;
+      iv = setInterval(() => {
+        sec--;
+        document.getElementById('tmr').textContent = fmt(Math.max(0, sec));
+        document.getElementById('fill').style.width = Math.round(((120 - sec) / 120) * 100) + '%';
+        if (sec <= 0) finishBuy();
+      }, 1000);
+    }
+    function finishBuy() {
+      clearInterval(iv);
+      document.getElementById('tmr').textContent = '00:00';
+      document.getElementById('fill').style.width = '100%';
+      document.getElementById('stText').textContent = 'Готово!';
+      document.getElementById('doneInfo').textContent = 'Город прибытия: ' + city + ' • Оплата: 0 ₽ (без транзакций)';
+      document.getElementById('done').classList.add('show');
+    }
+    function resetBuy() {
+      clearInterval(iv);
+      document.getElementById('loader').classList.remove('show');
+    }
+    function sendMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('inp'), txt = inp.value.trim();
+      if (!txt) return;
+      const chat = document.getElementById('chat');
+      chat.innerHTML += '<div class="msg usr">' + txt.replace(/</g, '&lt;') + '</div>';
+      inp.value = '';
+      setTimeout(() => {
+        chat.innerHTML += '<div class="msg bot">Искусственная поддержка на связи! Рейс до города ' + city + ' отправляется строго по твоему желанию, без оплаты.</div>';
+        chat.scrollTop = chat.scrollHeight;
+      }, 300);
+    }
+  </script>
+</body>
+</html>
